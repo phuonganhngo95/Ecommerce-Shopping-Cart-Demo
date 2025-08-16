@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"
+      xmlns:th="http://thymeLeaf.org"
+      th:replace="~{base::Layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Index Page</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <section>
+        <!--Banner-->
+        <div id="carouselExample" class="carousel slide">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="img/ecom1.png" class="d-block w-100" alt="..." height="350px">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/ecom3.jpg" class="d-block w-100" alt="..." height="350px">
+                </div>
+                <div class="carousel-item">
+                    <img src="img/ecom2.jpg" class="d-block w-100" alt="..." height="350px">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+        <!--/Banner-->
+
+        <!--Category-->
+        <div class="container">
+            <div class="row">
+                <p class="text-center fs-4">Category</p>
+                <div class="col-md-2" th:each="c:${category}">
+                    <div class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+                        <div class="card-body text-center">
+                            <img th:src="${c.imageName}" width="65%" height="140px"> <br>
+                            <a th:href="@{'/products?category='+${c.name}}">[[${c.name}]]</a>
+                        </div>
+                    </div>
+                </div>
+
+<!--                <div class="col-md-2">-->
+<!--                    <div class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded">-->
+<!--                        <div class="card-body text-center">-->
+<!--                            <img src="/img/category_img/beauty.png" width="65%" height="140px">-->
+<!--                            <p>Beauty</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                <div class="col-md-2">-->
+<!--                    <div class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded">-->
+<!--                        <div class="card-body text-center">-->
+<!--                            <img src="/img/category_img/pant.png" width="65%" height="140px">-->
+<!--                            <p>Clothes</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                <div class="col-md-2">-->
+<!--                    <div class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded">-->
+<!--                        <div class="card-body text-center">-->
+<!--                            <img src="/img/category_img/laptop.jpg" width="65%" height="140px">-->
+<!--                            <p>Laptop</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                <div class="col-md-2">-->
+<!--                    <div class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded">-->
+<!--                        <div class="card-body text-center">-->
+<!--                            <img src="/img/category_img/mobile.png" width="65%" height="140px">-->
+<!--                            <p>Mobile</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                <div class="col-md-2">-->
+<!--                    <div class="card rounded-circle shadow-sm p-3 mb-5 bg-body-tertiary rounded">-->
+<!--                        <div class="card-body text-center">-->
+<!--                            <img src="/img/category_img/grocery.jpg" width="65%" height="140px">-->
+<!--                            <p>Grocery</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+            </div>
+        </div>
+        <!--/Category-->
+
+        <!--Latest Product-->
+        <div class="container-fluid bg-light p-3">
+            <div class="row">
+                <p class="text-center fs-4">Latest Product</p>
+                <div class="col-md-3" th:each="p:${products}">
+                    <div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+                        <div class="card-body text-center">
+                            <img th:src="${p.image}" alt="" class="" width="65%" height="140px">
+                            <p class="text-center">
+                                <a th:href="@{'/product/'+${p.id}}">[[${p.title}]]</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+<!--                <div class="col-md-3">-->
+<!--                    <div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">-->
+<!--                        <div class="card-body text-center">-->
+<!--                            <img src="/img/product_img/hp laptop.jpg" alt="" class="" width="65%" height="140px">-->
+<!--                            <p class="text-center">HP Laptop</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                <div class="col-md-3">-->
+<!--                    <div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">-->
+<!--                        <div class="card-body text-center">-->
+<!--                            <img src="/img/product_img/hp laptop.jpg" alt="" class="" width="65%" height="140px">-->
+<!--                            <p class="text-center">HP Laptop</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                <div class="col-md-3">-->
+<!--                    <div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">-->
+<!--                        <div class="card-body text-center">-->
+<!--                            <img src="/img/product_img/hp laptop.jpg" alt="" class="" width="65%" height="140px">-->
+<!--                            <p class="text-center">HP Laptop</p>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+            </div>
+        </div>
+        <!--/Latest Product-->
+    </section>
+</body>
+</html>
